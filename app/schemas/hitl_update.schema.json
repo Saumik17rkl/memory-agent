@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HITLUpdate",
+  "type": "object",
+  "required": ["memory_id", "action"],
+  "properties": {
+    "memory_id": { "type": "string" },
+
+    "action": {
+      "type": "string",
+      "enum": ["approve", "correct", "reject"]
+    },
+
+    "corrected_solution": {
+      "type": "string"
+    },
+
+    "reason": {
+      "type": "string"
+    },
+
+    "reviewer_id": {
+      "type": "string"
+    }
+  }
+}

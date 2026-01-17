@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserFeedback",
+  "type": "object",
+  "required": ["memory_id", "user_rating"],
+  "properties": {
+    "memory_id": { "type": "string" },
+
+    "user_rating": {
+      "type": "string",
+      "enum": ["correct", "incorrect"]
+    },
+
+    "user_comment": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# ================================
+# MEMORY AGENT THRESHOLDS
+# ================================
+
+memory:
+  # Minimum confidence required to STORE a memory entry
+  # Prevents poisoning memory with weak or incorrect solutions
+  min_store_confidence: 0.50
+
+  # Minimum confidence required to REUSE memory during runtime
+  # Below this, memory is ignored and solver proceeds fresh
+  min_reuse_confidence: 0.65
+
+  # Maximum number of similar memories to retrieve
+  max_similar_cases: 5
+
+  # If similarity score is below this, treat as "no memory found"
+  min_similarity_score: 0.60
+
+
+# ================================
+# SIMILARITY SEARCH
+# ================================
+
+similarity:
+  # Weightage for different similarity components
+  weights:
+    semantic: 0.50        # embedding similarity
+    structure: 0.30       # variables + constraints
+    topic: 0.20           # algebra / calculus / etc.
+
+  # Hard cutoff to avoid misleading matches
+  hard_cutoff: 0.55
+
+
+# ================================
+# OCR / ASR CORRECTION RULES
+# ================================
+
+correction_rules:
+  # Confidence below which memory-based correction rules are applied
+  apply_below_confidence: 0.80
+
+  # Maximum number of correction rules to apply per input
+  max_rules_per_input: 5
+
+
+# ================================
+# HITL TRIGGERS
+# ================================
+
+hitl:
+  # If verifier confidence drops below this, HITL is mandatory
+  verifier_confidence_threshold: 0.70
+
+  # If parser flags ambiguity, HITL is forced regardless of confidence
+  force_on_ambiguity: true
+
+  # Allow user to explicitly request re-check even if confident
+  allow_manual_trigger: true
+
+
+# ================================
+# VERIFIER INTEGRATION
+# ================================
+
+verifier:
+  # Minimum verifier confidence to allow memory write
+  min_confidence_to_write: 0.75
+
+  # Below this, solution must not be stored even if user clicks "correct"
+  hard_fail_confidence: 0.50
+
+
+# ================================
+# SAFETY & RATE LIMITS
+# ================================
+
+safety:
+  # Prevent runaway memory growth
+  max_memory_entries_per_day: 1000
+
+  # Disable memory reuse if system is in degraded mode
+  disable_reuse_on_error: true

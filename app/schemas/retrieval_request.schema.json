@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryRetrievalRequest",
+  "type": "object",
+  "required": ["problem_text", "topic"],
+  "properties": {
+    "problem_text": {
+      "type": "string",
+      "minLength": 5
+    },
+    "topic": {
+      "type": "string",
+      "enum": ["algebra", "probability", "calculus", "linear_algebra"]
+    },
+    "variables": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

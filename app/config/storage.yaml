@@ -1,0 +1,92 @@
+# ===============================
+# MEMORY STORAGE CONFIGURATION
+# ===============================
+
+storage:
+  mode: hybrid
+  description: >
+    Hybrid memory storage using structured logs for auditability
+    and vector storage for similarity-based retrieval.
+
+# -------------------------------
+# Structured Memory Store
+# -------------------------------
+structured_store:
+  type: file
+  format: jsonl
+  base_path: storage/structured_logs
+  active_file: memory_entries.jsonl
+  archive_path: storage/structured_logs/archived
+
+  write_policy:
+    append_only: true
+    immutable_records: true
+
+  retention:
+    enabled: true
+    max_entries: 100000
+    archive_after_days: 90
+
+# -------------------------------
+# Vector Memory Store
+# -------------------------------
+vector_store:
+  type: faiss
+  index_path: storage/vector_store/index.faiss
+  metadata_path: storage/vector_store/metadata.json
+
+  embedding:
+    provider: local
+    model: sentence-transformers/all-MiniLM-L6-v2
+    normalize: true
+
+  similarity:
+    metric: cosine
+    top_k_default: 5
+    min_similarity_score: 0.75
+
+# -------------------------------
+# Feedback & HITL Store
+# -------------------------------
+feedback_store:
+  type: file
+  base_path: storage/feedback_records
+
+  files:
+    user_feedback: user_feedback.jsonl
+    hitl_corrections: hitl_corrections.jsonl
+
+  link_policy:
+    require_memory_id: true
+    allow_multiple_feedback: true
+
+# -------------------------------
+# Backup & Recovery
+# -------------------------------
+backup:
+  enabled: true
+  frequency: daily
+  path: storage/backups/daily
+  keep_last_n: 7
+
+# -------------------------------
+# Memory Safety Policies
+# -------------------------------
+safety:
+  allow_overwrite: false
+  allow_delete: false
+  redact_sensitive_inputs: true
+
+# -------------------------------
+# Environment Overrides
+# -------------------------------
+environment_overrides:
+  production:
+    vector_store:
+      similarity:
+        min_similarity_score: 0.8
+
+  development:
+    structured_store:
+      retention:
+        archive_after_days: 7

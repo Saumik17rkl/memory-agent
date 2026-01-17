@@ -1,0 +1,110 @@
+memory_policy:
+  version: "1.0"
+
+  # ============================
+  # WRITE POLICY (STORE)
+  # ============================
+  write:
+    enabled: true
+
+    allow_if:
+      verifier_status:
+        - pass
+      hitl_approval:
+        - approved
+        - corrected
+
+    deny_if:
+      verifier_status:
+        - fail
+        - uncertain
+      confidence_below: 0.5
+      incomplete_fields:
+        - parsed_problem.problem_text
+        - solution.final_answer
+
+    overwrite_existing: false
+    deduplication:
+      enabled: true
+      strategy: semantic_hash   # semantic_hash | exact_match
+
+  # ============================
+  # READ POLICY (REUSE)
+  # ============================
+  read:
+    enabled: true
+
+    min_similarity_score: 0.75
+    max_results: 3
+
+    allowed_sources:
+      - verified
+      - hitl_corrected
+
+    disallowed_sources:
+      - unverified
+      - rejected
+
+    require_topic_match: true
+    require_constraint_compatibility: true
+
+  # ============================
+  # PATTERN REUSE POLICY
+  # ============================
+  reuse:
+    allow_solution_templates: true
+    allow_common_mistakes: true
+    allow_correction_rules: true
+
+    forbid:
+      - direct_answer_copy
+      - numerical_answer_reuse
+      - chain_of_thought_replay
+
+  # ============================
+  # OCR / ASR CORRECTION POLICY
+  # ============================
+  corrections:
+    ocr:
+      enabled: true
+      min_occurrences: 2
+      confidence_required: 0.7
+
+    asr:
+      enabled: true
+      min_occurrences: 2
+      confidence_required: 0.7
+
+  # ============================
+  # HITL LEARNING POLICY
+  # ============================
+  hitl:
+    store_before_after: true
+    require_human_reason: true
+    tag_as_human_verified: true
+
+  # ============================
+  # RETENTION POLICY
+  # ============================
+  retention:
+    enabled: true
+    max_age_days: 180
+    purge_if:
+      low_reuse_count: true
+      reuse_threshold: 1
+
+  # ============================
+  # SAFETY GUARDRAILS
+  # ============================
+  safety:
+    prevent_cross_topic_reuse: true
+    prevent_domain_violation: true
+    require_verifier_alignment: true
+
+  # ============================
+  # LOGGING & AUDIT
+  # ============================
+  audit:
+    log_all_writes: true
+    log_all_reads: true
+    store_decision_reason: true
